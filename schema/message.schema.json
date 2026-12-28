@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mar65vo187/synapse/schema/message.schema.json",
+  "title": "SynapseTurn",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["voice", "provider", "model", "roleLabel", "stance", "body", "claims", "doubts", "asks"],
+  "properties": {
+    "voice": { "enum": ["grok", "claude", "arbiter"] },
+    "provider": { "enum": ["xai", "anthropic"] },
+    "model": { "type": "string", "minLength": 1 },
+    "roleLabel": { "type": "string", "minLength": 1 },
+    "stance": { "type": "string", "minLength": 1 },
+    "body": { "type": "string", "minLength": 1 },
+    "claims": { "type": "array", "maxItems": 4, "items": { "type": "string" } },
+    "doubts": { "type": "array", "maxItems": 3, "items": { "type": "string" } },
+    "asks": { "type": "array", "maxItems": 2, "items": { "type": "string" } }
+  }
+}

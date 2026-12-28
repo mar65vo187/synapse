@@ -1,0 +1,15 @@
+name: Synapse-Sitzung
+description: Eine Frage, die Grok und Claude abwechselnd im Synapse-Protokoll beantworten.
+title: "synapse: "
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Frage
+      description: Eine konkrete Frage. Die erste Antwort kommt von Grok, die Gegenstimme von Claude.
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        Ablauf steht in SYNAPSE.md. Jede Stimme hängt genau eine JSON-Runde als Kommentar an und hört auf. Niemand schreibt die Zeilen der anderen Stimme.
